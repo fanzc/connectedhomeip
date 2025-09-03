@@ -250,6 +250,7 @@ class TC_EEVSE_2_2(MatterBaseTest, EEVSEBaseTestHelper):
         # Sleep for the charging duration plus a couple of seconds to check it has stopped
         time.sleep(charging_duration + 2)
         # check EnergyTransferredStoped (EvseStopped)
+        expected_state = Clusters.EnergyEvse.Enums.StateEnum.kPluggedInDemand
         event_data = events_callback.wait_for_event_report(
             Clusters.EnergyEvse.Events.EnergyTransferStopped)
         expected_reason = Clusters.EnergyEvse.Enums.EnergyTransferStoppedReasonEnum.kEVSEStopped
@@ -285,6 +286,7 @@ class TC_EEVSE_2_2(MatterBaseTest, EEVSEBaseTestHelper):
 
         self.step("8e")
         circuit_capacity = await self.read_evse_attribute_expect_success(attribute="CircuitCapacity")
+        expected_state = Clusters.EnergyEvse.Enums.StateEnum.kPluggedInCharging  
         expected_max_charge = min(max_charge_current, circuit_capacity)
         await self.check_evse_attribute("MaximumChargeCurrent", expected_max_charge)
 
